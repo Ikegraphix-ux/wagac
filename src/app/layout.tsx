@@ -7,6 +7,7 @@ import { ScrollReveal } from '@/components/scroll-reveal';
 
 export const metadata: Metadata = {
   title: 'WAG Angels Academy | Leaving No Child Behind',
+  openGraph: { title: 'WAG Angels Academy', description: 'Leaving No Child Behind — education in Kumasi, Ghana.', type: 'website' },
   description:
     'Quality education from early childhood through Basic 9 at WAG Angels Academy in Ghana.',
 };

@@ -38,7 +38,9 @@ export function SiteFooter() {
             <Link href="/campuses/old-site">Old Site — Early Years</Link>
             <Link href="/campuses/new-site">New Site — Basic 1–9</Link>
             <Link href="/admissions">Admissions</Link>
-            <Link href="/admin">Staff Admin</Link>
+            <Link href="/school-life">School Life</Link>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/contact">Contact</Link>
           </div>
         </div>
 
@@ -74,8 +76,7 @@ export function SiteFooter() {
             reserved.
           </span>
           <span>
-            Privacy-conscious by design · School information subject to
-            confirmation
+            <Link href="/admin">Staff Admin</Link>
           </span>
         </div>
       </div>

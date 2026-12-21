@@ -22,17 +22,7 @@ export default function Admissions() {
 
     setError('');
     if (!db) {
-      const body = `Admissions enquiry
-Parent/Guardian: ${name}
-Phone: ${phone}
-Campus: ${campus}
-Class: ${className}
-Message: ${message}`;
-
-      window.location.href = `mailto:?subject=${encodeURIComponent(
-        'WAG Angels Academy admissions enquiry',
-      )}&body=${encodeURIComponent(body)}`;
-      setSent(true);
+      setError('Online enquiries are currently unavailable. Please call +233 24 346 2861 for assistance.');
       return;
     }
 
@@ -131,14 +121,14 @@ Message: ${message}`;
             <p className="mt-2 text-sm text-slate-500">
               {db
                 ? 'Complete the fields below and your enquiry will be stored for the school to review.'
-                : 'Complete the fields below. Your email app will open with the enquiry drafted; nothing is stored by this form.'}
+                : 'Online enquiries are currently unavailable. Please call the school for assistance.'}
             </p>
             {sent && (
               <p role="status" className="mt-4 flex items-center gap-2 rounded-xl bg-green-50 p-3 text-sm text-green-800">
                 <CheckCircle2 size={18} />
                 {db
                   ? 'Your enquiry has been submitted. The school will contact you soon.'
-                  : 'Your email app should open with the enquiry details. Please send the message to the school.'}
+                  : 'Online enquiries are currently unavailable.'}
               </p>
             )}
             {error && (
@@ -212,7 +202,7 @@ Message: ${message}`;
               type="submit"
               disabled={busy}
             >
-              {busy ? 'Submitting…' : db ? 'Submit enquiry' : 'Prepare enquiry'}
+              {busy ? 'Submitting…' : db ? 'Submit enquiry' : 'Submit enquiry'}
               {!busy && <ArrowRight size={16} />}
             </button>
           </form>
