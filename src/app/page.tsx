@@ -14,6 +14,7 @@ import { SchoolImage } from '@/components/school-image';
 import { HeroSlideshow } from '@/components/hero-slideshow';
 import { SectionHeading } from '@/components/section-heading';
 import { FirebaseUpdates } from '@/components/firebase-updates';
+import { SchoolIdentity } from '@/components/school-identity';
 
 const values = [
   {
@@ -92,60 +93,36 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-emerald-900/5 bg-white py-16 sm:py-20">
-        <div className="container grid gap-8 md:grid-cols-3">
-          <article className="rounded-2xl bg-[#f4f8f2] p-6">
-            <div className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-[#07583e] text-white">
-              <Target />
-            </div>
-            <h2 className="text-xl font-extrabold">Our Mission</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600">
-              To provide inclusive, quality and holistic education that
-              recognizes each child’s abilities, nurtures their talents and
-              builds strong moral values—so no child is left behind.
-            </p>
-          </article>
+      <section className="section-space bg-[#f5f9f4]"><div className="container">
+        <SectionHeading eyebrow="Our identity" title="Mission, vision and core values" center />
+        <div className="mt-9"><SchoolIdentity /></div>
+      </div></section>
 
-          <article className="rounded-2xl bg-[#f4f8f2] p-6">
-            <div className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-[#07583e] text-white">
-              <Eye />
-            </div>
-            <h2 className="text-xl font-extrabold">Our Vision</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600">
-              To become a leading centre of excellence in basic education,
-              empowering every child to learn, grow and reach their full
-              potential.
-            </p>
-          </article>
-
-          <article className="rounded-2xl bg-[#f4f8f2] p-6">
-            <div className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-[#07583e] text-white">
-              <Star />
-            </div>
-            <h2 className="text-xl font-extrabold">Our Core Values</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {[
-                'Inclusion',
-                'Excellence',
-                'Integrity',
-                'Discipline',
-                'Respect',
-                'Compassion',
-              ].map((value) => (
-                <span
-                  key={value}
-                  className="rounded-full bg-[#dcefdc] px-3 py-1.5 text-xs font-bold text-[#07583e]"
-                >
-                  {value}
-                </span>
-              ))}
-            </div>
-            <p className="mt-3 text-sm leading-6 text-slate-600">
-              Creating a safe, respectful and encouraging place to learn.
-            </p>
-          </article>
+      <section className="section-space"><div className="container grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
+        <div><SectionHeading eyebrow="About WAG Angels Academy" title="Leaving No Child Behind" />
+          <p className="mt-5 leading-8 text-slate-600">We welcome children into a learning community that values inclusion, academic growth and character. Our programmes span Nursery, Kindergarten, Primary and Junior High School.</p>
+          <Link href="/about" className="btn btn-green mt-6">About the school <ArrowRight size={16}/></Link>
         </div>
-      </section>
+        <SchoolImage src="/images/HAED.jpeg" alt="School leadership at WAG Angels Academy" className="h-80 rounded-2xl"/>
+      </div></section>
+
+      <section className="section-space bg-[#f5f9f4]"><div className="container">
+        <SectionHeading eyebrow="Academic programmes" title="A pathway through basic education" />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[['Nursery','nursery'],['Kindergarten','kindergarten'],['Primary','primary'],['Junior High School','jhs']].map(([name,id],i)=>
+            <article key={id} className="identity-card"><p className="eyebrow">0{i+1}</p><h3 className="mt-3 text-xl font-extrabold text-[#064b35]">{name}</h3><Link className="mt-5 inline-flex items-center gap-2 font-bold text-[#07583e] underline" href={'/academics#'+id}>Explore programme <ArrowRight size={15}/></Link></article>
+          )}
+        </div>
+      </div></section>
+
+      <section className="section-space"><div className="container grid items-center gap-8 lg:grid-cols-[.75fr_1.25fr]">
+        <div><p className="eyebrow">Principal / Proprietress</p><h2 className="section-title mt-3">A welcome to our school community</h2>
+          <p className="mt-4 leading-7 text-slate-600">We believe every child deserves a caring environment to learn, grow and develop their strengths.</p>
+          <p className="mt-4 font-bold text-[#07583e]">Rev. Mrs Angela Adu Gyamfi</p>
+          <Link href="/about" className="mt-4 inline-flex gap-2 font-bold text-[#07583e] underline">Learn about WAG <ArrowRight size={16}/></Link>
+        </div>
+        <SchoolImage src="/images/GRADUATION PIC.jpeg" alt="School community at a celebration" className="h-72 rounded-2xl"/>
+      </div></section>
 
       <section id="campuses" className="scroll-mt-24 py-16 sm:py-20">
         <div className="container">
@@ -210,7 +187,7 @@ export default function Home() {
               title="Room to discover, learn and shine"
               description="See moments from celebrations, performances and outings across our school community."
             />
-            <Link href="/about#gallery" className="btn btn-green mt-6">
+            <Link href="/school-life" className="btn btn-green mt-6">
               Explore School Life <ArrowRight size={17} />
             </Link>
           </div>

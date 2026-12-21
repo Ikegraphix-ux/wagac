@@ -1,143 +1,31 @@
 import type { Metadata } from 'next';
-import { HeroSlideshow } from '@/components/hero-slideshow';
+import { PageHero } from '@/components/page-hero';
+import { SchoolIdentity } from '@/components/school-identity';
 import { SchoolImage } from '@/components/school-image';
 import { SectionHeading } from '@/components/section-heading';
 
-export const metadata: Metadata = {
-  title: 'About Us | WAG Angels Academy',
-};
-
-const galleryImages = [
-  {
-    src: '/images/GRADUATION PIC.jpeg',
-    alt: 'Students and staff at a school celebration',
-    label: 'School celebration',
-  },
-  {
-    src: '/images/exc.jpg',
-    alt: 'WAG Angels students on a school outing',
-    label: 'School outing',
-  },
-  {
-    src: '/images/64.jpg',
-    alt: 'WAG Angels pupils gathered outdoors',
-    label: 'Pupils outdoors',
-  },
-  {
-    src: '/images/LOGO.jpg',
-    alt: 'Pupils in uniform taking part in a school parade',
-    label: 'School parade',
-  },
-];
+export const metadata: Metadata = {title:'About Us', description:'Meet WAG Angels Academy and discover our educational philosophy, mission, vision and core values.'};
 
 export default function About() {
-  return (
-    <main>
-      <section className="relative isolate overflow-hidden bg-[#064b35] py-14 text-white sm:py-20">
-        <HeroSlideshow
-          images={[
-            { src: '/images/GRADUATION PIC.jpeg', alt: 'School celebration' },
-            { src: '/images/exc.jpg', alt: 'Students on a school outing' },
-            { src: '/images/64.jpg', alt: 'Pupils outdoors together' },
-          ]}
-        />
-        <div aria-hidden="true" className="hero-gradient-motion absolute inset-0" />
-        <div className="container relative z-10">
-          <div>
-            <p className="eyebrow !text-[#c9ed80]">About WAG Angels Academy</p>
-            <h1 className="mt-4 text-4xl font-black sm:text-5xl">
-              Leaving no child behind.
-            </h1>
-            <p className="mt-5 max-w-xl leading-7 text-emerald-50/85">
-              WAG Angels Academy supports children from early childhood
-              through Basic 9 across two campuses in Ghana.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <div className="container grid items-center gap-10 lg:grid-cols-[.85fr_1.15fr]">
-          <SchoolImage
-            src="/images/HAED.jpeg"
-            alt="Portrait of the WAG Angels Academy proprietress"
-            className="h-[320px] rounded-3xl sm:h-[420px]"
-          />
-          <div>
-            <p className="eyebrow">A message from our proprietress</p>
-            <h2 className="section-title mt-3">
-              Every child deserves the chance to shine.
-            </h2>
-            <blockquote className="mt-6 border-l-4 border-[#e6292e] pl-5 text-lg font-medium leading-8 text-[#17342a]">
-              “At WAG Angels Academy, we believe every child has unique
-              potential. Our promise is to nurture that potential through
-              caring guidance, quality learning and a community where every
-              child is valued.”
-            </blockquote>
-            <p className="mt-5 leading-7 text-slate-600">
-              We are grateful to the families who trust us with their
-              children’s growth. Together, we can help every learner build
-              confidence, discover their strengths and take their next steps
-              with purpose.
-            </p>
-            <p className="mt-6 font-extrabold text-[#064b35]">
-              The Proprietress
-              <span className="mt-1 block text-sm font-medium text-slate-500">
-                WAG Angels Academy
-              </span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#f8faf7] py-16">
-        <div className="container grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="Our story"
-              title="A school with a child-centred promise"
-              description="The school crest carries the year 2012 and the motto ‘Leaving No Child Behind’. The school’s detailed history, milestones and achievements should be added after confirmation by management."
-            />
-            <p className="mt-5 leading-7 text-slate-600">
-              WAG Angels Academy serves families through its Old Site at
-              Kwadaso-Nsoum, Sofoline, off Complex Road, and its New Site at
-              Atwima Takyiman.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <SchoolImage
-              src="/images/GRADUATION PIC.jpeg"
-              alt="Students and staff celebrating together at school"
-              className="h-56 rounded-2xl"
-            />
-            <SchoolImage
-              src="/images/dance.jpg"
-              alt="Students performing at a school event"
-              className="h-56 rounded-2xl"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="gallery" className="bg-[#f1f7f1] py-16">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Our community"
-            title="School life gallery"
-            description="A glimpse of the celebrations, outings and activities that bring our school community together."
-          />
-          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {galleryImages.map(({ src, alt, label }) => (
-              <SchoolImage
-                key={label}
-                src={src}
-                alt={alt}
-                className="h-40 rounded-xl sm:h-52"
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+  return <main>
+    <PageHero eyebrow="About Us" title="About WAG Angels Academy" description="Leaving No Child Behind guides our commitment to inclusive, holistic education." />
+    <section className="section-space"><div className="container grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr]">
+      <SchoolImage src="/images/HAED.jpeg" alt="Rev. Mrs Angela Adu Gyamfi, Principal and Proprietress" className="h-[360px] rounded-2xl" />
+      <div><SectionHeading eyebrow="School leadership" title="Welcome from our Principal" />
+        <p className="mt-5 leading-8 text-slate-600">At WAG Angels Academy, our educational philosophy places each child at the centre of learning. We aim to nurture individual talents, build character and help learners grow in confidence.</p>
+        <p className="mt-4 leading-8 text-slate-600">We value the partnership between families and teachers as children progress from Nursery to Junior High School.</p>
+        <p className="mt-6 font-bold text-[#07583e]">Rev. Mrs Angela Adu Gyamfi</p><p className="text-sm text-slate-600">Principal / Proprietress</p>
+        <p className="mt-3 text-xs text-slate-500">Welcome text for school approval.</p>
+      </div>
+    </div></section>
+    <section className="section-space bg-[#f3f8f3]"><div className="container">
+      <SectionHeading eyebrow="Our identity" title="What guides our school" center />
+      <div className="mt-10"><SchoolIdentity /></div>
+    </div></section>
+    <section className="section-space"><div className="container grid items-center gap-10 lg:grid-cols-2">
+      <div><SectionHeading eyebrow="Our community" title="Two campuses, one commitment" />
+      <p className="mt-4 leading-8 text-slate-600">The Old Site in Sofoline serves early years learners, while the New Site at Atwima Takyiman serves Basic 1 through Basic 9. Contact the school for verified history and campus information.</p></div>
+      <SchoolImage src="/images/newsite.jpg" alt="WAG Angels Academy New Site campus" className="h-72 rounded-2xl" />
+    </div></section>
+  </main>;
 }
